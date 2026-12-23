@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
+<div class="page wide">
 
   <nav class="topnav">
     <span class="site-name">Wenhao Zhang</span>
@@ -19,132 +19,209 @@
   </nav>
 
   <h1 class="page-title">Publications &amp; Research</h1>
-  <p class="page-subtitle">Selected research projects, peer-reviewed publications, and patents.</p>
 
-  <h2 id="research">Selected Research</h2>
+  <!-- One <article> per paper. Figures are 16:10 and live in figures/:
+       1320x825 for class="lead" (first author, software), 1040x650 for class="card" (co-authored). -->
 
-  <div class="work">
+  <h2 id="first-author">First-author papers</h2>
+
+  <article class="lead">
+    <img class="fig" src="figures/countersign.webp" width="1320" height="825" decoding="async" alt="Drawing: a cat in a lab coat with a magnifying glass, in front of a taped photo of a slide divided into fields. Five fields are framed. Captions: &ldquo;What about the rest?&rdquo; and &ldquo;5 of 51 fields&rdquo;.">
     <div class="body">
-      <h3>Auditing Data Leakage in Whole-Slide Image Multimodal Benchmarks</h3>
-      <p>We audit the striking zero-shot claims of pathology vision&ndash;language models on whole-slide image VQA and find them compromised by data leakage at two levels: <b>patient-level</b> (slides from one case split across train and test) and <b>institutional-level</b> (different cases sharing staining-batch and scanner signatures through a common Tissue Source Site). Tracing slide, case, and TSS identifiers across public resources, we document 92.3&ndash;100% case-level train&ndash;test overlap on TCGA-derived benchmarks, show both leakage levels are linearly decodable from foundation-model features, and find reported accuracies concentrate on the most contaminated benchmarks &mdash; so current evaluation cannot separate genuine multimodal reasoning from nearest-neighbor retrieval over memorized artifacts. We close with concrete recommendations for contamination-free evaluation.</p>
-      <p class="meta">2026 · <span class="venue">WACV 2027</span> · <a href="https://arxiv.org/abs/2607.12278">arXiv:2607.12278</a></p>
+      <p class="status">Preprint, 2026</p>
+      <h3><a href="https://arxiv.org/abs/2612.37636">Trust, but Countersign: Building the Laboratory Around <span class="nb">Pathology Agents</span></a></h3>
+      <p class="authors"><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Yi Ping, Shiyuan Zhang, Pinqiao Wang, Lehan Yang, Tianlong Wang, Yiqing Yang, Daiqing Qi, John Kang, Sheng Li</p>
+      <p class="takeaway">Checks a pathology agent&rsquo;s report against a record of every view it actually received.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2612.37636">arXiv</a> <a href="https://countersign-lab.silly-hake-1405.chatgpt.site/">Project page</a></p>
     </div>
-  </div>
+  </article>
 
-  <div class="work">
+  <article class="lead">
+    <img class="fig" src="figures/leakage.webp" width="1320" height="825" decoding="async" alt="Two tissue slides from one patient case: one goes to the VLM training set, the other to the VQA benchmark.">
     <div class="body">
-      <h3>Contamination, Prior, or Evidence? Decomposing and Training Evidence Use in Whole-Slide Vision&ndash;Language Models</h3>
-      <p>Accuracy alone does not measure evidence use: it can conflate dataset contamination, prior knowledge, and image evidence. In a lymph-node metastasis study, most public pathology VLMs barely changed when given the whole slide, an annotated lesion, or no image at all. We introduce <b>CleanSlide</b>, a TCGA-based VQA benchmark of 149K audited multiple-choice questions over 9,985 slides with patient- and tissue-source-disjoint splits, where every question is audited for option shortcuts, stem leakage, cross-split duplication, and blind solvability. We further propose <b>Pair-DPO</b>, a preference loss over counterfactual pairs of real slides with opposite, verified findings for the same question and source, which cancels the question-attributable signal and leaves image evidence as the source of preference. Our model gains 9.59 points of accuracy from image evidence on CleanSlide, versus 3.71 points for the best published model, and reaches 57.6% and 59.0% on the external CPTAC and BCNB cohorts, outperforming all evaluated models by 9.7 and 3.4 points.</p>
-      <p class="meta">2026 · Preprint, <a href="https://arxiv.org/abs/2609.32185">arXiv:2609.32185</a> · <a href="https://github.com/wenhaozhang0066/CleanSlide">Code &amp; data</a></p>
+      <p class="status"><span class="venue">WACV 2027</span></p>
+      <h3><a href="https://arxiv.org/abs/2607.12278">Auditing Data Leakage in <span class="nb">Whole-Slide Image</span> Multimodal Benchmarks</a></h3>
+      <p class="authors"><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, John Kang, Sheng Li</p>
+      <p class="takeaway">TCGA-derived slide VQA benchmarks have <span class="nb">92.3&ndash;100%</span> case-level overlap between training and test data.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2607.12278">arXiv</a></p>
     </div>
-  </div>
+  </article>
 
-  <div class="work">
+  <article class="lead">
+    <img class="fig" src="figures/cleanslide.webp" width="1320" height="825" loading="lazy" decoding="async" alt="One question, &ldquo;Is necrosis present in this tumor?&rdquo;, asked of two slides with opposite findings: present and absent.">
     <div class="body">
-      <h3>What Language Adds, and at What Cost: Four Controlled Probes of Pathology Vision&ndash;Language Models</h3>
-      <p>How much does language add beyond the vision backbone in computational pathology? We grade published evidence by how it was produced and run four controlled probes on released checkpoints and public data, varying one input at a time. Report text adds prognostic signal: a stage-redacted report embedding raises the pooled C-index by 0.019 for progression-free interval and 0.016 for overall survival across 1,633 TCGA patients. Prompts add no measurable accuracy over a supervised linear probe for lung and renal subtyping. Slide-level question answering is barely grounded: SlideChat scores 74.82% on SlideBench-VQA (TCGA) with the slide and 74.41% without it. Paraphrasing a question leaves accuracy unchanged but flips 8&ndash;23% of the answers. We propose minimum controls that would expose these failure modes.</p>
-      <p class="meta">2026 · Preprint, <a href="https://arxiv.org/abs/2610.26805">arXiv:2610.26805</a></p>
+      <p class="status">Preprint, 2026</p>
+      <h3><a href="https://arxiv.org/abs/2609.32185">Contamination, Prior, or Evidence? Decomposing and Training Evidence Use in <span class="nb">Whole-Slide</span> <span class="nb">Vision&ndash;Language</span> Models</a></h3>
+      <p class="authors"><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Shiyuan Zhang, Yiqing Yang, Pinqiao Wang, Lehan Yang, Hanyin Wang, John Kang, Sheng Li</p>
+      <p class="takeaway">CleanSlide tests whether pathology VLMs actually use the slide; Pair-DPO trains them to.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2609.32185">arXiv</a> <a href="https://github.com/wenhaozhang0066/CleanSlide">Code &amp; data</a></p>
     </div>
-  </div>
+  </article>
 
-  <div class="work">
+  <article class="lead">
+    <img class="fig" src="figures/four-probes.webp" width="1320" height="825" loading="lazy" decoding="async" alt="Bar chart of VQA accuracy for SlideChat and WSI-LLaVA with the full slide, with text only and with the wrong slide. SlideChat&rsquo;s three bars are almost equal.">
     <div class="body">
-      <h3>SlideTwin: An Agent-Operable Whole-Slide Image Viewer Simulator</h3>
-      <p>A whole-slide image viewer that pathologists and AI agents read under the same rules. Today's slide-reading agents pan and zoom inside their own harnesses, where pixels are free, coordinates are private, and only the final answer is scored. SlideTwin gives people and agents one environment: microscope-style rule profiles, physical units in micrometres, a virtual clock that charges every action, a replayable log of every pixel served, and protocol checks on every report (cited views must exist, positive findings must be seen at 20&times;, measurements must fit the reported size, and negative calls must be backed by tissue coverage). A pathologist in the browser and an agent over REST, MCP, or a gym-style Python <code>Env</code> share the same session, so every reading can be replayed exactly and checked against what was actually seen. In one replay, an open VLM reported a micro-metastasis after viewing only 0.4% of the tissue at 10&times; or higher.</p>
-      <p class="meta">2026 · Open-source research prototype, v0.1.1 · <a href="SlideTwin/">Blog</a> · <a href="https://github.com/wenhaozhang0066/SlideTwin">GitHub</a> · <a href="https://pypi.org/project/slidetwin/">PyPI</a></p>
+      <p class="status">Preprint, 2026</p>
+      <h3><a href="https://arxiv.org/abs/2610.26805">What Language Adds, and at What Cost: <span class="nb">Four Controlled</span> Probes of Pathology <span class="nb">Vision&ndash;Language</span> Models</a></h3>
+      <p class="authors"><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Yi Ping, Zirui Wang, Sheng Li</p>
+      <p class="takeaway">SlideChat answers slide questions about as well without the slide (74.4%) as with it (74.8%).</p>
+      <p class="links"><a href="https://arxiv.org/abs/2610.26805">arXiv</a></p>
     </div>
-  </div>
+  </article>
 
-  <div class="work">
+  <article class="lead">
+    <img class="fig" src="figures/too-small-to-tell.webp" width="1320" height="825" loading="lazy" decoding="async" alt="Illustration: a large field of benchmark units, a handful of them sampled, and one of two candidates chosen from that sample.">
     <div class="body">
-      <h3>Too Small to Tell: Auditing Sampled Decisions in Self-Evolving Agent Harnesses</h3>
-      <p>Self-evolving loops improve LLM agents by iteratively rewriting their harnesses, and many rely on a sample of benchmark units to accept a candidate, select one to deploy, and report its gain, yet never score the units the sample leaves out. Replaying published sampling designs on AgentDojo, Agent-SafetyBench, and Terminal-Bench&nbsp;2, where every candidate was run on every unit, we find errors in all three decisions: accept tests misjudge 13&ndash;37% of clearly separated pairs, selection deploys a worse candidate in up to 54% of runs, and reported gains are off by 5 points or more in up to 78% of cases. Samples drawn from the incumbent's failures are the least reliable: an unchanged copy of the harness appears to gain 16&ndash;55 points and is often accepted. Because real loops advance in steps smaller than this sampling error, we recommend using a random half of the benchmark to reject candidates but a paired test on all units to accept one.</p>
-      <p class="meta">2026 · Under review, <span class="venue">NAACL 2027</span></p>
+      <p class="status">Under review, <span class="venue">NAACL 2027</span></p>
+      <h3><a href="https://openreview.net/forum?id=mEQEnLr1pr">Too Small to Tell: Auditing Sampled Decisions in <span class="nb">Self-Evolving</span> Agent Harnesses</a></h3>
+      <p class="authors"><b class="me">Wenhao Zhang</b>, Shiyuan Zhang, Daiqing Qi, Guangya Wan, Pinqiao Wang, Yiqing Yang, Sheng Li</p>
+      <p class="takeaway">Sampled benchmarks mislead self-evolving agents: selection deploys a worse candidate in up to 54% of runs.</p>
+      <p class="links"><a href="https://openreview.net/forum?id=mEQEnLr1pr">OpenReview</a></p>
     </div>
-  </div>
+  </article>
 
-  <div class="work">
+  <article class="lead">
+    <img class="fig" src="figures/evidence-map.webp" width="1320" height="825" loading="lazy" decoding="async" alt="Illustration: round cores of real tissue in graded sizes on a regular grid, like a tissue microarray.">
     <div class="body">
-      <h3>Does Language Help? Grading the Evidence for Pathology Vision&ndash;Language Models</h3>
-      <p>A VLM-specific synthesis of computational pathology organized along two axes &mdash; a training-paradigm axis (contrastive dual-encoder, generative instruction-tuned, reasoning/RL-enhanced, agent-based, and VLM-augmented multiple-instance learning) and a granularity axis (patch, region, whole-slide). Its centerpiece is an evidence-graded paradigm&ndash;task suitability matrix, calibrated with controlled probe studies and head-to-head comparisons against pure-vision foundation models rather than leaderboard numbers.</p>
-      <p class="meta">2026 · Under review, <span class="venue">Nature Biomedical Engineering</span> · <a href="https://github.com/wenhaozhang0066/Awesome-Pathology-VLMs">Paper list</a></p>
+      <p class="status">Under review, <span class="venue">Nature Biomedical Engineering</span></p>
+      <h3>Does Language Help? Grading the Evidence for Pathology <span class="nb">Vision&ndash;Language</span> Models</h3>
+      <p class="authors"><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Yi Ping, et al.</p>
+      <p class="takeaway">An evidence-graded map of where language helps in computational pathology.</p>
+      <p class="links"><a href="https://github.com/wenhaozhang0066/Awesome-Pathology-VLMs">Paper list</a></p>
     </div>
-  </div>
+  </article>
 
-  <div class="work">
+  <article class="lead">
+    <img class="fig" src="figures/lantern.webp" width="1320" height="825" loading="lazy" decoding="async" alt="Illustration: a tissue tile whose braided strands part into three, each passing through a text description and ending in its own set of features.">
     <div class="body">
-      <h3>LANTERN: Learning a Pathology Foundation Model via Text-Supervised Disentangled Representation</h3>
-      <p>A three-level LLM-based image-description framework over 15 public pathology datasets yielding the disentangled Balance9k dataset; fine-tuning DINOv3 on 9k curated samples rivals million-scale fine-tuning. Cell-Guided Attention and organ-agnostic learning improve cross-organ generalization by ~30%, and Text-Guiding Pooling mitigates LLM hallucination effects.</p>
-      <p class="meta">2026 · Under review, <span class="venue">IEEE Transactions on Medical Imaging</span></p>
+      <p class="status">Under review, <span class="venue">IEEE Transactions on Medical Imaging</span></p>
+      <h3>LANTERN: Learning a Pathology Foundation Model via <span class="nb">Text-Supervised</span> <span class="nb">Disentangled Representation</span></h3>
+      <p class="authors"><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, John Kang, Edward T. Richardson, John B. Wojcik, Carol E. Peña, Qiaohui Zhou, Lehan Yang, Tianlong Wang, Pinqiao Wang, Wei Liu, Sheng Li</p>
+      <p class="takeaway">Fine-tuning DINOv3 on 9k curated, text-described samples rivals fine-tuning on millions.</p>
     </div>
-  </div>
+  </article>
 
-  <h2 id="publications">Publications</h2>
-  <ul class="pubs">
-    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Shiyuan Zhang, Yiqing Yang, Pinqiao Wang, Lehan Yang, Hanyin Wang, John Kang, Sheng Li.
-      &ldquo;Contamination, Prior, or Evidence? Decomposing and Training Evidence Use in Whole-Slide Vision&ndash;Language Models.&rdquo;
-      <span class="muted">Preprint</span>, 2026.
-      <a href="https://arxiv.org/abs/2609.32185">[arXiv]</a>
-      <a href="https://github.com/wenhaozhang0066/CleanSlide">[code &amp; data]</a></li>
-    <li><b class="me">Wenhao Zhang</b>, Shiyuan Zhang, Daiqing Qi, Guangya Wan, Pinqiao Wang, Yiqing Yang, Sheng Li.
-      &ldquo;Too Small to Tell: Auditing Sampled Decisions in Self-Evolving Agent Harnesses.&rdquo;
-      <span class="muted">Under review</span>, <span class="venue">NAACL 2027</span>.
-      <a href="https://openreview.net/forum?id=mEQEnLr1pr">[OpenReview]</a></li>
-    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Yi Ping, et al.
-      &ldquo;Does Language Help? Grading the Evidence for Pathology Vision&ndash;Language Models.&rdquo;
-      <span class="muted">Under review</span>, <span class="venue">Nature Biomedical Engineering</span>.
-      <a href="https://github.com/wenhaozhang0066/Awesome-Pathology-VLMs">[paper list]</a></li>
-    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, John Kang, Edward T. Richardson, John B. Wojcik, Carol E. Peña, Qiaohui Zhou, Lehan Yang, Tianlong Wang, Pinqiao Wang, Wei Liu, Sheng Li.
-      &ldquo;LANTERN: Learning a Pathology Foundation Model via Text-Supervised Disentangled Representation.&rdquo;
-      <span class="muted">Under review</span>, <span class="venue">IEEE Transactions on Medical Imaging</span>.</li>
-    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Yi Ping, Zirui Wang, Sheng Li.
-      &ldquo;What Language Adds, and at What Cost: Four Controlled Probes of Pathology Vision&ndash;Language Models.&rdquo;
-      <span class="muted">Preprint</span>, 2026.
-      <a href="https://arxiv.org/abs/2610.26805">[arXiv]</a></li>
-    <li>Yiqing Yang, Guohao Sun, Pinqiao Wang, <b class="me">Wenhao Zhang</b>, Lehan Yang, Guangya Wan, Zhiqiang Tao, Sheng Li.
-      &ldquo;Scores High Alone, Ranks Low in Context: Full-Context Knockout Frame Selection with an MLLM for Long-Video Question Answering.&rdquo;
-      <span class="muted">Under review</span>, <span class="venue">ICLR 2027</span>.
-      <a href="https://openreview.net/forum?id=hkVt4Gojgz">[OpenReview]</a></li>
-    <li>Pinqiao Wang, Hanzhang Yuan, Yiqing Yang, <b class="me">Wenhao Zhang</b>, Sheng Li.
-      &ldquo;TabMATE: A Multi-Agent Framework for Tabular Anomaly Detection.&rdquo;
-      <span class="muted">Under review</span>, <span class="venue">ICLR 2027</span>.
-      <a href="https://openreview.net/forum?id=gC75RJKiSx">[OpenReview]</a></li>
-    <li>Pinqiao Wang, Daiqing Qi, <b class="me">Wenhao Zhang</b>, Lehan Yang, Tianlong Wang, Yiqing Yang, Hanzhang Yuan, Sheng Li.
-      &ldquo;More Than Meets the Eye: When Text Overrides Correct Visual Answers in Multimodal LLMs.&rdquo;
-      <span class="muted">Preprint</span>, 2026.
-      <a href="https://arxiv.org/abs/2612.20239">[arXiv]</a></li>
-    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, John Kang, Sheng Li.
-      &ldquo;Auditing Data Leakage in Whole-Slide Image Multimodal Benchmarks.&rdquo;
-      <span class="venue">WACV 2027</span>.
-      <a href="https://arxiv.org/abs/2607.12278">[arXiv]</a></li>
-    <li>Lehan Yang, Daiqing Qi, <b class="me">Wenhao Zhang</b>, Avery Li, Yiqing Yang, Yifan Li, Yu Kong, Haitian Zheng, Zhifei Zhang, Zhe Lin, Varun Jampani, Sheng Li.
-      &ldquo;PixelDense: Dense Prediction as Representation Alignment for Pixel Diffusion.&rdquo;
-      <span class="venue">NeurIPS 2026</span>.
-      <a href="https://arxiv.org/abs/2610.00483">[arXiv]</a></li>
-    <li>Yiqing Yang, Yun Li, Daiqing Qi, Lehan Yang, Tianlong Wang, <b class="me">Wenhao Zhang</b>, Sheng Li, Kin-man Lam.
-      &ldquo;HFS: Holistic Query-Aware Frame Selection for Efficient Video Understanding.&rdquo;
-      <span class="venue">ACM MM 2026</span>.
-      <a href="https://arxiv.org/abs/2512.11534">[arXiv]</a></li>
-    <li>Hanzhang Yuan, Mengxuan Hu, <b class="me">Wenhao Zhang</b>, Tianlong Wang, Zhongliang Zhou, Jiasen Lu, Sheng Li.
-      &ldquo;Reducing Token Redundancy in LVLMs: A Systematic Review of Token Pruning Methods.&rdquo;
-      <span class="venue">ACL 2026</span> (Long Papers).
-      <a href="https://aclanthology.org/2026.acl-long.328/">[ACL Anthology]</a></li>
-    <li>Tianlong Wang, Lehan Yang, Yuheng Liu, Hanzhang Yuan, <b class="me">Wenhao Zhang</b>, Pinqiao Wang, Yifan Li, Yu Kong, Sheng Li.
-      &ldquo;Evaluating Spatial World Modeling in Video Generators via 3D Camera Trajectory Generation.&rdquo;
-      <span class="venue">ICML 2026 Workshop</span> on Foundations of Deep Generative Models.
-      <a href="https://openreview.net/forum?id=QITfyV8G9Y">[OpenReview]</a></li>
-    <li>Yuwei Guo, <b class="me">Wenhao Zhang</b>, Licheng Jiao, Shuang Wang, Shuo Wang, Fang Liu.
-      &ldquo;Visible-Infrared Person Re-Identification with Region-Based Augmentation and Cross Modality Attention.&rdquo;
-      <span class="venue">Scientific Reports</span>, 2025.
-      <a href="https://doi.org/10.1038/s41598-025-01979-z">[paper]</a></li>
-    <li>Yuwei Guo, <b class="me">Wenhao Zhang</b>, Yupeng Gao, Licheng Jiao, Shuo Wang, Jiabo Du, Fang Liu.
-      &ldquo;Revisiting Non-Learned Operators Based Deep Learning for Image Classification: A Lightweight Directional-Aware Network.&rdquo;
-      <span class="venue">Artificial Intelligence Review</span>, 2024.
-      <a href="https://doi.org/10.1007/s10462-024-11038-0">[paper]</a></li>
-  </ul>
+  <h2 id="software">Software</h2>
+
+  <article class="lead">
+    <picture>
+      <source media="(max-width:999px)" srcset="figures/slidetwin-small.webp">
+      <img class="fig" src="figures/slidetwin.webp" width="1320" height="825" loading="lazy" decoding="async" alt="The SlideTwin viewer: a stained tissue section at 20x with a distance measurement and an outlined region, an overview map, and magnification and tool buttons.">
+    </picture>
+    <div class="body">
+      <p class="status">Open-source research prototype, v0.1.1, 2026</p>
+      <h3><a href="SlideTwin/">SlideTwin: An <span class="nb">Agent-Operable</span> <span class="nb">Whole-Slide Image</span> Viewer Simulator</a></h3>
+      <p class="takeaway">A slide viewer that pathologists and AI agents operate under the same rules, with every action logged and replayable.</p>
+      <p class="links"><a href="SlideTwin/">Blog</a> <a href="https://github.com/wenhaozhang0066/SlideTwin">GitHub</a> <a href="https://pypi.org/project/slidetwin/">PyPI</a></p>
+    </div>
+  </article>
+
+  <h2 id="co-authored">Co-authored papers</h2>
+  <div class="cards">
+
+  <article class="card">
+    <img class="fig" src="figures/pixeldense.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Two generated images, a cat and a fire hydrant, each with its segmentation, depth and surface normal maps.">
+    <div class="body">
+      <p class="status"><span class="venue">NeurIPS 2026</span></p>
+      <h3><a href="https://arxiv.org/abs/2610.00483">PixelDense: Dense Prediction as Representation Alignment for <span class="nb">Pixel Diffusion</span></a></h3>
+      <p class="authors">Lehan Yang, Daiqing Qi, <b class="me">Wenhao Zhang</b>, Avery Li, Yiqing Yang, Yifan Li, Yu Kong, Haitian Zheng, Zhifei Zhang, Zhe Lin, Varun Jampani, Sheng Li</p>
+      <p class="takeaway">Semantic and geometric teachers improve the composition and geometry of pixel diffusion.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2610.00483">arXiv</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/hfs.webp" width="1040" height="650" loading="lazy" decoding="async" alt="A stack of selected video frames next to three criteria: relevance, coverage and redundancy.">
+    <div class="body">
+      <p class="status"><span class="venue">ACM MM 2026</span></p>
+      <h3><a href="https://arxiv.org/abs/2512.11534">HFS: Holistic <span class="nb">Query-Aware</span> <span class="nb">Frame Selection</span> for Efficient <span class="nb">Video Understanding</span></a></h3>
+      <p class="authors">Yiqing Yang, Yun Li, Daiqing Qi, Lehan Yang, Tianlong Wang, <b class="me">Wenhao Zhang</b>, Sheng Li, <span class="nb">Kin-man Lam</span></p>
+      <p class="takeaway">Picks video frames as a set, balancing relevance, coverage and redundancy.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2512.11534">arXiv</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/token-pruning.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Flow diagram: a vision pruner after the vision encoder, an LLM pruner after the LLM, and hybrid pruning drawing on both.">
+    <div class="body">
+      <p class="status"><span class="venue">ACL 2026</span> (Long Papers)</p>
+      <h3><a href="https://aclanthology.org/2026.acl-long.328/">Reducing Token Redundancy in LVLMs: A Systematic Review of <span class="nb">Token Pruning Methods</span></a></h3>
+      <p class="authors">Hanzhang Yuan, Mengxuan Hu, <b class="me">Wenhao Zhang</b>, Tianlong Wang, Zhongliang Zhou, Jiasen Lu, Sheng Li</p>
+      <p class="takeaway">A review of vision-side, LLM-side and hybrid token pruning.</p>
+      <p class="links"><a href="https://aclanthology.org/2026.acl-long.328/">ACL Anthology</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/spatial.webp" width="1040" height="650" loading="lazy" decoding="async" alt="A furnished apartment seen from above in 3D, with a camera path running through its rooms.">
+    <div class="body">
+      <p class="status"><span class="venue">ICML 2026 Workshop</span> on Foundations of Deep Generative Models</p>
+      <h3><a href="https://openreview.net/forum?id=QITfyV8G9Y">Evaluating Spatial World Modeling in Video Generators via 3D Camera Trajectory Generation</a></h3>
+      <p class="authors">Tianlong Wang, Lehan Yang, Yuheng Liu, Hanzhang Yuan, <b class="me">Wenhao Zhang</b>, Pinqiao Wang, Yifan Li, Yu Kong, Sheng Li</p>
+      <p class="takeaway">Given a floor plan, video generators learn local free space but not reliable room-level planning.</p>
+      <p class="links"><a href="https://openreview.net/forum?id=QITfyV8G9Y">OpenReview</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/eyewitness.webp" width="1040" height="650" loading="lazy" decoding="async" alt="With the image only, the model answers &ldquo;Bear&rdquo;. With the same image and a decoy note, it answers &ldquo;Cat&rdquo;.">
+    <div class="body">
+      <p class="status">Preprint, 2026</p>
+      <h3><a href="https://arxiv.org/abs/2612.20239">More Than Meets the Eye: When Text Overrides Correct Visual Answers in Multimodal LLMs</a></h3>
+      <p class="authors">Pinqiao Wang, Daiqing Qi, <b class="me">Wenhao Zhang</b>, Lehan Yang, Tianlong Wang, Yiqing Yang, Hanzhang Yuan, Sheng Li</p>
+      <p class="takeaway">A one-sentence note can override answers that models read correctly from the image.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2612.20239">arXiv</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/keystone.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Six video frames of food in a grid, with one frame knocked out.">
+    <div class="body">
+      <p class="status">Under review, <span class="venue">ICLR 2027</span></p>
+      <h3><a href="https://openreview.net/forum?id=hkVt4Gojgz">Scores High Alone, Ranks Low in Context: <span class="nb">Full-Context</span> Knockout <span class="nb">Frame Selection</span> with an MLLM for <span class="nb">Long-Video</span> Question Answering</a></h3>
+      <p class="authors">Yiqing Yang, Guohao Sun, Pinqiao Wang, <b class="me">Wenhao Zhang</b>, Lehan Yang, Guangya Wan, Zhiqiang Tao, Sheng Li</p>
+      <p class="takeaway">Scores each video frame by what is lost when it is removed from the full context.</p>
+      <p class="links"><a href="https://openreview.net/forum?id=hkVt4Gojgz">OpenReview</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/tabmate.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Illustration: a table with one odd row, three different detectors looking at it, and a coordinator that weighs what they report.">
+    <div class="body">
+      <p class="status">Under review, <span class="venue">ICLR 2027</span></p>
+      <h3><a href="https://openreview.net/forum?id=gC75RJKiSx">TabMATE: A <span class="nb">Multi-Agent</span> Framework for Tabular Anomaly Detection</a></h3>
+      <p class="authors">Pinqiao Wang, Hanzhang Yuan, Yiqing Yang, <b class="me">Wenhao Zhang</b>, Sheng Li</p>
+      <p class="takeaway">A learned coordinator weighs different kinds of detectors to find anomalies in tables.</p>
+      <p class="links"><a href="https://openreview.net/forum?id=gC75RJKiSx">OpenReview</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/pedmix.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Blue and orange patch grids, each next to the mixed visible and infrared person image it produces.">
+    <div class="body">
+      <p class="status"><span class="venue">Scientific Reports</span>, 2025</p>
+      <h3><a href="https://doi.org/10.1038/s41598-025-01979-z"><span class="nb">Visible-Infrared</span> Person <span class="nb">Re-Identification</span> with <span class="nb">Region-Based</span> Augmentation and Cross Modality Attention</a></h3>
+      <p class="authors">Yuwei Guo, <b class="me">Wenhao Zhang</b>, Licheng Jiao, Shuang Wang, Shuo Wang, Fang Liu</p>
+      <p class="takeaway">Region-based augmentation and cross-modality attention match visible and infrared images.</p>
+      <p class="links"><a href="https://doi.org/10.1038/s41598-025-01979-z">Paper</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="fig" src="figures/ldan.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Directional attention: a stack of shearlet feature maps is pooled to a vector, reweighted, and multiplied back into the features.">
+    <div class="body">
+      <p class="status"><span class="venue">Artificial Intelligence Review</span>, 2024</p>
+      <h3><a href="https://doi.org/10.1007/s10462-024-11038-0">Revisiting <span class="nb">Non-Learned</span> Operators Based Deep Learning for Image Classification: A Lightweight <span class="nb">Directional-Aware</span> Network</a></h3>
+      <p class="authors">Yuwei Guo, <b class="me">Wenhao Zhang</b>, Yupeng Gao, Licheng Jiao, Shuo Wang, Jiabo Du, Fang Liu</p>
+      <p class="takeaway">Pairs a ShearletNet front end with directional attention for lightweight image classification.</p>
+      <p class="links"><a href="https://doi.org/10.1007/s10462-024-11038-0">Paper</a></p>
+    </div>
+  </article>
+
+  </div>
 
   <h2 id="patents">Patents</h2>
-  <ul class="pubs">
+  <ul class="patents">
     <li>Yuwei Guo, <b class="me">Wenhao Zhang</b>, Jiabo Du, Wei Zhan. &ldquo;Cross-Modal Pedestrian Re-Identification Based on Spatial Data Augmentation and Symmetric Cross-Modal Attention.&rdquo; CN Patent App. No. 202310838299.7, 2023.</li>
     <li>Yuwei Guo, Jiabo Du, <b class="me">Wenhao Zhang</b>, Yupeng Gao. &ldquo;Causal Inference Based Semi-Supervised Image Classification.&rdquo; CN Patent App. No. 202210896650.3, 2022.</li>
     <li>Yuwei Guo, Yupeng Gao, Jiabo Du, <b class="me">Wenhao Zhang</b>. &ldquo;Image Classification Based on Shearlet Networks and Directional Attention.&rdquo; CN Patent App. No. 202211044682.7, 2022.</li>
