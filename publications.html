@@ -34,8 +34,16 @@
   <div class="work">
     <div class="body">
       <h3>Contamination, Prior, or Evidence? Decomposing and Training Evidence Use in Whole-Slide Vision&ndash;Language Models</h3>
-      <p>Accuracy alone does not measure evidence use: it can conflate dataset contamination, prior knowledge, and image evidence. In a lymph-node metastasis study, most public pathology VLMs barely changed when given the whole slide, an annotated lesion, or no image at all. We introduce <b>CleanSlide</b>, a TCGA-based VQA benchmark of 149K audited multiple-choice questions over 9,985 slides with patient- and tissue-source-disjoint splits, where every question is audited for option shortcuts, stem leakage, cross-split duplication, and blind solvability. We further propose <b>Pair-DPO</b>, a preference loss over counterfactual pairs of real slides with opposite, verified findings for the same question and source, which cancels the question-attributable signal and leaves image evidence as the source of preference. Our model gains 15.29% from image evidence on CleanSlide, versus 2.81% for the best published model, and reaches 57.6% and 59.0% on the external CPTAC and BCNB cohorts, outperforming all evaluated models by 9.7% and 3.4%.</p>
-      <p class="meta">2026 · Under review, <span class="venue">ICLR 2027</span> · <a href="https://github.com/wenhaozhang0066/CleanSlide">Code &amp; data</a></p>
+      <p>Accuracy alone does not measure evidence use: it can conflate dataset contamination, prior knowledge, and image evidence. In a lymph-node metastasis study, most public pathology VLMs barely changed when given the whole slide, an annotated lesion, or no image at all. We introduce <b>CleanSlide</b>, a TCGA-based VQA benchmark of 149K audited multiple-choice questions over 9,985 slides with patient- and tissue-source-disjoint splits, where every question is audited for option shortcuts, stem leakage, cross-split duplication, and blind solvability. We further propose <b>Pair-DPO</b>, a preference loss over counterfactual pairs of real slides with opposite, verified findings for the same question and source, which cancels the question-attributable signal and leaves image evidence as the source of preference. Our model gains 9.59 points of accuracy from image evidence on CleanSlide, versus 3.71 points for the best published model, and reaches 57.6% and 59.0% on the external CPTAC and BCNB cohorts, outperforming all evaluated models by 9.7 and 3.4 points.</p>
+      <p class="meta">2026 · Preprint, <a href="https://arxiv.org/abs/2609.32185">arXiv:2609.32185</a> · <a href="https://github.com/wenhaozhang0066/CleanSlide">Code &amp; data</a></p>
+    </div>
+  </div>
+
+  <div class="work">
+    <div class="body">
+      <h3>What Language Adds, and at What Cost: Four Controlled Probes of Pathology Vision&ndash;Language Models</h3>
+      <p>How much does language add beyond the vision backbone in computational pathology? We grade published evidence by how it was produced and run four controlled probes on released checkpoints and public data, varying one input at a time. Report text adds prognostic signal: a stage-redacted report embedding raises the pooled C-index by 0.019 for progression-free interval and 0.016 for overall survival across 1,633 TCGA patients. Prompts add no measurable accuracy over a supervised linear probe for lung and renal subtyping. Slide-level question answering is barely grounded: SlideChat scores 74.82% on SlideBench-VQA (TCGA) with the slide and 74.41% without it. Paraphrasing a question leaves accuracy unchanged but flips 8&ndash;23% of the answers. We propose minimum controls that would expose these failure modes.</p>
+      <p class="meta">2026 · Preprint, <a href="https://arxiv.org/abs/2610.26805">arXiv:2610.26805</a></p>
     </div>
   </div>
 
@@ -57,17 +65,17 @@
 
   <div class="work">
     <div class="body">
-      <h3>Vision&ndash;Language Models for Computational Pathology: A Survey of Paradigms, Granularities, and Benchmarks</h3>
+      <h3>Does Language Help? Grading the Evidence for Pathology Vision&ndash;Language Models</h3>
       <p>A VLM-specific synthesis of computational pathology organized along two axes &mdash; a training-paradigm axis (contrastive dual-encoder, generative instruction-tuned, reasoning/RL-enhanced, agent-based, and VLM-augmented multiple-instance learning) and a granularity axis (patch, region, whole-slide). Its centerpiece is an evidence-graded paradigm&ndash;task suitability matrix, calibrated with controlled probe studies and head-to-head comparisons against pure-vision foundation models rather than leaderboard numbers.</p>
-      <p class="meta">2026 · In preparation · <a href="https://github.com/wenhaozhang0066/Awesome-Pathology-VLMs">Paper list</a></p>
+      <p class="meta">2026 · Under review, <span class="venue">Nature Biomedical Engineering</span> · <a href="https://github.com/wenhaozhang0066/Awesome-Pathology-VLMs">Paper list</a></p>
     </div>
   </div>
 
   <div class="work">
     <div class="body">
-      <h3>LANTERN: Learning a Data-Efficient Pathology Foundation Model through Multimodal Disentangled Representations</h3>
+      <h3>LANTERN: Learning a Pathology Foundation Model via Text-Supervised Disentangled Representation</h3>
       <p>A three-level LLM-based image-description framework over 15 public pathology datasets yielding the disentangled Balance9k dataset; fine-tuning DINOv3 on 9k curated samples rivals million-scale fine-tuning. Cell-Guided Attention and organ-agnostic learning improve cross-organ generalization by ~30%, and Text-Guiding Pooling mitigates LLM hallucination effects.</p>
-      <p class="meta">2025 · University of Virginia</p>
+      <p class="meta">2026 · Under review, <span class="venue">IEEE Transactions on Medical Imaging</span></p>
     </div>
   </div>
 
@@ -75,13 +83,24 @@
   <ul class="pubs">
     <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Shiyuan Zhang, Yiqing Yang, Pinqiao Wang, Lehan Yang, Hanyin Wang, John Kang, Sheng Li.
       &ldquo;Contamination, Prior, or Evidence? Decomposing and Training Evidence Use in Whole-Slide Vision&ndash;Language Models.&rdquo;
-      <span class="muted">Under review</span>, <span class="venue">ICLR 2027</span>.
-      <a href="https://openreview.net/forum?id=o3hO7x2lXq">[OpenReview]</a>
+      <span class="muted">Preprint</span>, 2026.
+      <a href="https://arxiv.org/abs/2609.32185">[arXiv]</a>
       <a href="https://github.com/wenhaozhang0066/CleanSlide">[code &amp; data]</a></li>
     <li><b class="me">Wenhao Zhang</b>, Shiyuan Zhang, Daiqing Qi, Guangya Wan, Pinqiao Wang, Yiqing Yang, Sheng Li.
       &ldquo;Too Small to Tell: Auditing Sampled Decisions in Self-Evolving Agent Harnesses.&rdquo;
       <span class="muted">Under review</span>, <span class="venue">NAACL 2027</span>.
       <a href="https://openreview.net/forum?id=mEQEnLr1pr">[OpenReview]</a></li>
+    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Yi Ping, et al.
+      &ldquo;Does Language Help? Grading the Evidence for Pathology Vision&ndash;Language Models.&rdquo;
+      <span class="muted">Under review</span>, <span class="venue">Nature Biomedical Engineering</span>.
+      <a href="https://github.com/wenhaozhang0066/Awesome-Pathology-VLMs">[paper list]</a></li>
+    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, John Kang, Edward T. Richardson, John B. Wojcik, Carol E. Peña, Qiaohui Zhou, Lehan Yang, Tianlong Wang, Pinqiao Wang, Wei Liu, Sheng Li.
+      &ldquo;LANTERN: Learning a Pathology Foundation Model via Text-Supervised Disentangled Representation.&rdquo;
+      <span class="muted">Under review</span>, <span class="venue">IEEE Transactions on Medical Imaging</span>.</li>
+    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Yi Ping, Zirui Wang, Sheng Li.
+      &ldquo;What Language Adds, and at What Cost: Four Controlled Probes of Pathology Vision&ndash;Language Models.&rdquo;
+      <span class="muted">Preprint</span>, 2026.
+      <a href="https://arxiv.org/abs/2610.26805">[arXiv]</a></li>
     <li>Yiqing Yang, Guohao Sun, Pinqiao Wang, <b class="me">Wenhao Zhang</b>, Lehan Yang, Guangya Wan, Zhiqiang Tao, Sheng Li.
       &ldquo;Scores High Alone, Ranks Low in Context: Full-Context Knockout Frame Selection with an MLLM for Long-Video Question Answering.&rdquo;
       <span class="muted">Under review</span>, <span class="venue">ICLR 2027</span>.
@@ -90,6 +109,10 @@
       &ldquo;TabMATE: A Multi-Agent Framework for Tabular Anomaly Detection.&rdquo;
       <span class="muted">Under review</span>, <span class="venue">ICLR 2027</span>.
       <a href="https://openreview.net/forum?id=gC75RJKiSx">[OpenReview]</a></li>
+    <li>Pinqiao Wang, Daiqing Qi, <b class="me">Wenhao Zhang</b>, Lehan Yang, Tianlong Wang, Yiqing Yang, Hanzhang Yuan, Sheng Li.
+      &ldquo;More Than Meets the Eye: When Text Overrides Correct Visual Answers in Multimodal LLMs.&rdquo;
+      <span class="muted">Preprint</span>, 2026.
+      <a href="https://arxiv.org/abs/2612.20239">[arXiv]</a></li>
     <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, John Kang, Sheng Li.
       &ldquo;Auditing Data Leakage in Whole-Slide Image Multimodal Benchmarks.&rdquo;
       <span class="venue">WACV 2027</span>.
@@ -101,7 +124,7 @@
     <li>Yiqing Yang, Yun Li, Daiqing Qi, Lehan Yang, Tianlong Wang, <b class="me">Wenhao Zhang</b>, Sheng Li, Kin-man Lam.
       &ldquo;HFS: Holistic Query-Aware Frame Selection for Efficient Video Understanding.&rdquo;
       <span class="venue">ACM MM 2026</span>.
-      <a href="https://openreview.net/forum?id=gusxntBfzU">[OpenReview]</a></li>
+      <a href="https://arxiv.org/abs/2512.11534">[arXiv]</a></li>
     <li>Hanzhang Yuan, Mengxuan Hu, <b class="me">Wenhao Zhang</b>, Tianlong Wang, Zhongliang Zhou, Jiasen Lu, Sheng Li.
       &ldquo;Reducing Token Redundancy in LVLMs: A Systematic Review of Token Pruning Methods.&rdquo;
       <span class="venue">ACL 2026</span> (Long Papers).
@@ -110,19 +133,14 @@
       &ldquo;Evaluating Spatial World Modeling in Video Generators via 3D Camera Trajectory Generation.&rdquo;
       <span class="venue">ICML 2026 Workshop</span> on Foundations of Deep Generative Models.
       <a href="https://openreview.net/forum?id=QITfyV8G9Y">[OpenReview]</a></li>
-    <li>Yuwei Guo, <b class="me">Wenhao Zhang</b>, Licheng Jiao, Jiabo Du, Shuo Wang, Shuang Wang, Fang Liu.
-      &ldquo;Visible-Infrared Person Re-Identification with Region-Based Augmentation and Cross-Modality Attention.&rdquo;
-      <span class="venue">Scientific Reports</span>, 2025.</li>
-    <li>Yuwei Guo, <b class="me">Wenhao Zhang</b>, Yupeng Gao, Licheng Jiao, Rong Qu, Shuang Wang, Fang Liu, Jiabo Du.
-      &ldquo;Revisiting Non-Learned Operators Based Deep Learning: A Lightweight Directional-Aware Network for Classification.&rdquo;
-      <span class="venue">Artificial Intelligence Review</span>, 2024.</li>
-    <li><b class="me">Wenhao Zhang</b>, et al.
-      &ldquo;Vision&ndash;Language Models for Computational Pathology: A Survey of Paradigms, Granularities, and Benchmarks.&rdquo;
-      <span class="muted">Manuscript in preparation</span>, 2026.
-      <a href="https://github.com/wenhaozhang0066/Awesome-Pathology-VLMs">[paper list]</a></li>
-    <li><b class="me">Wenhao Zhang</b>, Zhongliang Zhou, Sheng Li.
-      &ldquo;LANTERN: Learning a Data-Efficient Pathology Foundation Model through Multimodal Disentangled Representations.&rdquo;
-      <span class="muted">Manuscript in preparation</span>, 2025.</li>
+    <li>Yuwei Guo, <b class="me">Wenhao Zhang</b>, Licheng Jiao, Shuang Wang, Shuo Wang, Fang Liu.
+      &ldquo;Visible-Infrared Person Re-Identification with Region-Based Augmentation and Cross Modality Attention.&rdquo;
+      <span class="venue">Scientific Reports</span>, 2025.
+      <a href="https://doi.org/10.1038/s41598-025-01979-z">[paper]</a></li>
+    <li>Yuwei Guo, <b class="me">Wenhao Zhang</b>, Yupeng Gao, Licheng Jiao, Shuo Wang, Jiabo Du, Fang Liu.
+      &ldquo;Revisiting Non-Learned Operators Based Deep Learning for Image Classification: A Lightweight Directional-Aware Network.&rdquo;
+      <span class="venue">Artificial Intelligence Review</span>, 2024.
+      <a href="https://doi.org/10.1007/s10462-024-11038-0">[paper]</a></li>
   </ul>
 
   <h2 id="patents">Patents</h2>
